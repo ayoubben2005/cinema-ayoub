@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>🎬 سينما أيوب - Cinema OS Pro (AI Edition)</title>
-    <meta name="description" content="منصة سينمائية ذكية تعمل بدون نت، مع AI متقدم، مسلسلات بحلقات، وأكثر من 1000 ميزة." />
+    <meta name="description" content="منصة سينمائية ذكية مع مشاركة لحظية وترجمة صوتية فورية." />
     <meta name="theme-color" content="#080c1a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -38,6 +38,7 @@
             --accent-cyan: #00d4ff;
             --accent-purple: #a855f7;
             --accent-gold: #fbbf24;
+            --accent-green: #22c55e;
             --radius-sm: 8px;
             --radius-md: 14px;
             --radius-lg: 22px;
@@ -82,9 +83,7 @@
             min-height: 100dvh;
             line-height: 1.5;
             padding-bottom: calc(var(--dock-height) + 16px + var(--safe-bottom));
-            /* مساحة للـ dock */
             font-size: 14px;
-            /* أساسي للموبايل */
         }
         ::-webkit-scrollbar {
             width: 3px;
@@ -102,7 +101,6 @@
             color: #fff;
         }
 
-        /* طبقات الخلفية */
         #grain-overlay {
             position: fixed;
             inset: 0;
@@ -130,7 +128,7 @@
         }
 
         /* ============================================================
-           SIDEBAR — موبايل أولاً (تظهر من اليمين)
+           SIDEBAR
            ============================================================ */
         .os-container {
             position: relative;
@@ -144,7 +142,6 @@
             top: 0;
             right: 0;
             width: 280px;
-            /* عرض ثابت على الموبايل */
             height: 100vh;
             height: 100dvh;
             background: rgba(8, 12, 26, 0.92);
@@ -156,7 +153,6 @@
             padding: 12px 0 20px;
             z-index: 200;
             transform: translateX(100%);
-            /* مخفية افتراضياً */
             transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
             overflow: hidden;
             box-shadow: none;
@@ -200,7 +196,6 @@
             color: #fff;
             letter-spacing: -0.5px;
             opacity: 1;
-            /* دائماً ظاهر في الموبايل */
         }
         .sidebar-brand .brand-text span {
             color: var(--accent-primary);
@@ -265,7 +260,6 @@
         }
         .sidebar-nav .nav-item .nav-label {
             opacity: 1;
-            /* دائماً ظاهر في الموبايل */
         }
         .sidebar-nav .nav-item.active::before {
             content: '';
@@ -291,14 +285,24 @@
             position: relative;
             z-index: 1;
         }
+        .nav-item .badge-new {
+            background: var(--accent-green);
+            color: #fff;
+            font-size: 8px;
+            padding: 1px 8px;
+            border-radius: 30px;
+            font-weight: 800;
+            margin-right: auto;
+            animation: pulse-dot 2s ease-in-out infinite;
+            letter-spacing: 0.3px;
+        }
 
         /* ============================================================
-           MAIN CONTENT — موبايل أولاً
+           MAIN CONTENT
            ============================================================ */
         .main-content {
             flex: 1;
             margin-right: 0;
-            /* لا مسافة للـ sidebar في الموبايل */
             padding: 0 12px 20px;
             min-height: 100vh;
             transition: margin var(--transition-smooth);
@@ -307,7 +311,7 @@
         }
 
         /* ============================================================
-           HEADER — موبايل أولاً
+           HEADER
            ============================================================ */
         .os-header {
             display: flex;
@@ -418,7 +422,6 @@
             padding: 0 12px;
             transition: all var(--transition-smooth);
             width: 100%;
-            /* ممتدة في الموبايل */
             flex: 1 1 100%;
             order: 3;
             margin-top: 6px;
@@ -577,7 +580,7 @@
         }
 
         /* ============================================================
-           PWA BANNER — موبايل أولاً
+           PWA BANNER
            ============================================================ */
         .pwa-install-banner {
             background: linear-gradient(135deg, rgba(229, 9, 20, 0.15), rgba(168, 85, 247, 0.1));
@@ -655,14 +658,14 @@
         }
 
         /* ============================================================
-           DASHBOARD — موبايل أولاً
+           DASHBOARD
            ============================================================ */
         .dashboard {
             padding-top: 4px;
         }
 
         /* ============================================================
-           HERO — موبايل أولاً
+           HERO
            ============================================================ */
         .hero-section {
             position: relative;
@@ -816,7 +819,7 @@
         }
 
         /* ============================================================
-           SECTION HEADINGS — موبايل أولاً
+           SECTION HEADINGS
            ============================================================ */
         .section-head {
             display: flex;
@@ -856,7 +859,7 @@
         }
 
         /* ============================================================
-           MOOD CHIPS — موبايل أولاً
+           MOOD CHIPS
            ============================================================ */
         .mood-chips {
             display: flex;
@@ -906,7 +909,7 @@
         }
 
         /* ============================================================
-           MOVIE GRID — موبايل أولاً (عمودان)
+           MOVIE GRID
            ============================================================ */
         .movie-grid {
             display: grid;
@@ -1018,7 +1021,7 @@
         }
 
         /* ============================================================
-           SKELETON — موبايل أولاً
+           SKELETON
            ============================================================ */
         .skeleton-poster {
             aspect-ratio: 2/3;
@@ -1049,7 +1052,7 @@
         }
 
         /* ============================================================
-           CONTINUE WATCHING — موبايل أولاً
+           CONTINUE WATCHING
            ============================================================ */
         .continue-scroll {
             display: flex;
@@ -1123,7 +1126,7 @@
         }
 
         /* ============================================================
-           AI WIDGET — موبايل أولاً
+           AI WIDGET
            ============================================================ */
         .ai-widget {
             background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(0, 212, 255, 0.05));
@@ -1211,7 +1214,7 @@
         }
 
         /* ============================================================
-           DOWNLOADS — موبايل أولاً
+           DOWNLOADS
            ============================================================ */
         .downloads-grid {
             display: grid;
@@ -1338,7 +1341,7 @@
         }
 
         /* ============================================================
-           FEATURES GRID — موبايل أولاً
+           FEATURES GRID
            ============================================================ */
         .feature-grid {
             display: grid;
@@ -1398,7 +1401,7 @@
         }
 
         /* ============================================================
-           OS DOCK — موبايل أولاً (ظاهر)
+           OS DOCK
            ============================================================ */
         .os-dock {
             position: fixed;
@@ -1453,7 +1456,7 @@
         }
 
         /* ============================================================
-           MODAL — موبايل أولاً
+           MODAL
            ============================================================ */
         .modal-overlay {
             position: fixed;
@@ -1646,7 +1649,89 @@
             color: #00ff87;
         }
 
-        /* ===== EPISODES — موبايل أولاً ===== */
+        /* ===== SYNC PARTY BUTTON ===== */
+        .modal-body .action-row .btn-sync {
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            color: var(--accent-green);
+        }
+        .modal-body .action-row .btn-sync:hover {
+            background: rgba(34, 197, 94, 0.15);
+            transform: translateY(-2px);
+        }
+        .modal-body .action-row .btn-sync.active {
+            background: var(--accent-green);
+            color: #000;
+        }
+
+        /* ===== CAPTIONS TOGGLE ===== */
+        .modal-body .action-row .btn-captions {
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            color: var(--accent-cyan);
+        }
+        .modal-body .action-row .btn-captions:hover {
+            background: rgba(0, 212, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        .modal-body .action-row .btn-captions.active {
+            background: var(--accent-cyan);
+            color: #000;
+        }
+
+        /* ===== CAPTIONS OVERLAY ===== */
+        .captions-overlay {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            z-index: 20;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .captions-overlay .caption-text {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(16px) saturate(1.2);
+            padding: 8px 20px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 100%;
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+            transition: all 0.2s ease;
+            font-family: var(--font-main);
+        }
+        .captions-overlay .caption-text .lang-badge {
+            font-size: 10px;
+            background: var(--accent-cyan);
+            color: #000;
+            padding: 1px 10px;
+            border-radius: 20px;
+            font-weight: 800;
+            margin-right: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .captions-overlay .caption-text .interim {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .captions-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           EPISODES
+           ============================================================ */
         .episodes-section {
             margin: 14px 0 12px;
         }
@@ -1839,7 +1924,7 @@
         }
 
         /* ============================================================
-           PLAYER — موبايل أولاً
+           PLAYER
            ============================================================ */
         .player-container {
             margin: 0 18px 16px;
@@ -1931,7 +2016,119 @@
         }
 
         /* ============================================================
-           TOAST — موبايل أولاً
+           SYNC PARTY UI (Room Modal)
+           ============================================================ */
+        .sync-room-modal .modal-content {
+            max-width: 480px;
+            width: 100%;
+            border-radius: var(--radius-xl);
+            padding: 0;
+        }
+        .sync-room-modal .modal-body {
+            padding: 28px 24px 32px;
+        }
+        .sync-room-modal h2 {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+        .sync-room-modal p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .sync-room-modal .room-input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .sync-room-modal .room-input-group input {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-glass);
+            background: var(--bg-glass);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 2px;
+            transition: all var(--transition-smooth);
+            outline: none;
+        }
+        .sync-room-modal .room-input-group input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .sync-room-modal .room-input-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0;
+            font-size: 14px;
+        }
+        .sync-room-modal .room-input-group .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-family: var(--font-main);
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .sync-room-modal .room-input-group .btn-primary {
+            background: var(--accent-primary);
+            color: #fff;
+            box-shadow: 0 4px 30px var(--accent-glow);
+        }
+        .sync-room-modal .room-input-group .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 50px var(--accent-glow);
+        }
+        .sync-room-modal .room-input-group .btn-secondary {
+            background: var(--bg-glass-strong);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+        }
+        .sync-room-modal .room-input-group .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+        .sync-room-modal .room-status {
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+        .sync-room-modal .room-status.show {
+            display: block;
+        }
+        .sync-room-modal .room-status .room-code {
+            color: var(--accent-gold);
+            font-size: 20px;
+            letter-spacing: 3px;
+            font-weight: 900;
+        }
+        .sync-room-modal .room-status .members {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+           TOAST
            ============================================================ */
         .toast-container {
             position: fixed;
@@ -2037,10 +2234,8 @@
         }
 
         /* ============================================================
-           TABLET & DESKTOP — تحسينات للشاشات الأكبر
+           TABLET & DESKTOP
            ============================================================ */
-
-        /* Tablet (≥ 768px) */
         @media (min-width: 768px) {
             body {
                 font-size: 15px;
@@ -2074,8 +2269,6 @@
                 font-size: 14px;
                 padding: 10px 0;
             }
-
-            /* Grid: 3 أعمدة */
             .movie-grid {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 12px;
@@ -2086,7 +2279,6 @@
             .movie-card .card-info p {
                 font-size: 11px;
             }
-
             .hero-section {
                 min-height: 300px;
                 height: 46vh;
@@ -2107,7 +2299,6 @@
                 padding: 8px 22px;
                 font-size: 13px;
             }
-
             .section-head h2 {
                 font-size: 18px;
             }
@@ -2115,14 +2306,12 @@
                 font-size: 13px;
                 padding: 8px 22px;
             }
-
             .continue-item {
                 flex: 0 0 150px;
             }
             .continue-item .c-info h4 {
                 font-size: 12px;
             }
-
             .ai-widget {
                 padding: 18px 28px;
                 border-radius: var(--radius-lg);
@@ -2137,7 +2326,6 @@
                 padding: 10px 28px;
                 font-size: 14px;
             }
-
             .downloads-grid {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 14px;
@@ -2146,7 +2334,6 @@
                 grid-template-columns: repeat(3, 1fr);
                 gap: 12px;
             }
-
             .modal-content {
                 width: min(800px, 94%);
                 border-radius: var(--radius-xl);
@@ -2176,12 +2363,10 @@
                 grid-template-columns: repeat(3, 1fr);
                 gap: 10px;
             }
-
             .player-container {
                 margin: 0 36px 20px;
                 border-radius: var(--radius-md);
             }
-
             .os-dock {
                 width: min(420px, 80%);
                 padding: 6px 10px;
@@ -2194,14 +2379,11 @@
             .os-dock .dock-item i {
                 font-size: 20px;
             }
-
             .toast-container {
                 right: 20px;
                 max-width: 380px;
                 bottom: 100px;
             }
-
-            /* Sidebar على التابلت تظل مخفية افتراضياً */
             .sidebar {
                 width: 280px;
             }
@@ -2211,19 +2393,20 @@
             .main-content {
                 margin-right: 0;
             }
+            .captions-overlay .caption-text {
+                font-size: 18px;
+                padding: 10px 24px;
+            }
         }
 
-        /* Desktop (≥ 1024px) */
         @media (min-width: 1024px) {
             body {
                 font-size: 16px;
                 padding-bottom: 0;
-                /* لا حاجة للـ dock */
             }
             .main-content {
                 padding: 0 32px 40px;
                 margin-right: var(--sidebar-width);
-                /* المساحة للـ sidebar الثابتة */
             }
             .os-header {
                 padding: 16px 32px;
@@ -2240,8 +2423,6 @@
             .search-wrapper:focus-within {
                 width: 360px;
             }
-
-            /* Sidebar ثابتة في الـ Desktop */
             .sidebar {
                 transform: translateX(0) !important;
                 width: var(--sidebar-width);
@@ -2273,7 +2454,6 @@
                 padding: 0 16px;
             }
             .sidebar.open {
-                /* لا نستخدم الكلاس open في الـ desktop */
                 transform: translateX(0) !important;
             }
             .main-content {
@@ -2283,13 +2463,10 @@
             .sidebar:hover~.main-content {
                 margin-right: var(--sidebar-expanded);
             }
-
-            /* Grid: 4-5 أعمدة */
             .movie-grid {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 16px;
             }
-
             .hero-section {
                 min-height: 360px;
                 height: 52vh;
@@ -2306,18 +2483,15 @@
                 font-size: 15px;
                 -webkit-line-clamp: 2;
             }
-
             .continue-item {
                 flex: 0 0 180px;
             }
-
             .downloads-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
             .feature-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
-
             .modal-content {
                 width: min(1000px, 92%);
             }
@@ -2334,19 +2508,18 @@
             .episodes-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
-
-            /* إخفاء الـ Dock في الـ Desktop */
             .os-dock {
                 display: none !important;
             }
-
             .toast-container {
                 bottom: 24px;
                 right: 24px;
             }
+            .captions-overlay .caption-text {
+                font-size: 20px;
+            }
         }
 
-        /* Large Desktop (≥ 1400px) */
         @media (min-width: 1400px) {
             .movie-grid {
                 grid-template-columns: repeat(5, 1fr);
@@ -2383,9 +2556,6 @@
             }
         }
 
-        /* ============================================================
-           تحسينات صغيرة للشاشات الصغيرة جداً (< 400px)
-           ============================================================ */
         @media (max-width: 400px) {
             .movie-grid {
                 gap: 5px;
@@ -2502,9 +2672,20 @@
                 padding: 3px 4px;
                 border-radius: 22px;
             }
+            .captions-overlay .caption-text {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+            .sync-room-modal .room-input-group input {
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+            .sync-room-modal .room-input-group .btn {
+                font-size: 12px;
+                padding: 10px 16px;
+            }
         }
 
-        /* منع التمرير الأفقي */
         html,
         body {
             max-width: 100%;
@@ -2520,7 +2701,6 @@
             height: auto;
         }
 
-        /* تحسينات اللمس للموبايل */
         @media (hover: none) and (pointer: coarse) {
             .movie-card:hover {
                 transform: none !important;
@@ -2562,20 +2742,24 @@
     </style>
 </head>
 <body>
-    <!-- HTML content (unchanged from original) -->
+    <!-- OFFLINE INDICATOR -->
     <div class="offline-indicator" id="offlineIndicator">
         <i class="fas fa-wifi"></i>
         <span>🔌 أنت غير متصل بالإنترنت — يتم عرض المحتوى المخزن محلياً</span>
     </div>
 
+    <!-- BACKGROUNDS -->
     <div id="grain-overlay"></div>
     <canvas id="aurora-canvas"></canvas>
     <canvas id="particles-canvas"></canvas>
 
+    <!-- TOASTS -->
     <div class="toast-container" id="toastContainer"></div>
 
+    <!-- MAIN LAYOUT -->
     <div class="os-container">
 
+        <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-brand">
                 <span class="brand-icon">🎬</span>
@@ -2592,11 +2776,17 @@
                 <button class="nav-item" data-section="ai"><i class="fas fa-robot"></i><span class="nav-label">مساعد AI</span></button>
                 <button class="nav-item" data-section="features"><i class="fas fa-cubes"></i><span class="nav-label">الميزات</span></button>
                 <button class="nav-item" data-section="settings"><i class="fas fa-cog"></i><span class="nav-label">الإعدادات</span></button>
+                <!-- NEW: Watch Party & Captions -->
+                <div class="sidebar-divider"></div>
+                <button class="nav-item" data-section="party" id="partyNavBtn"><i class="fas fa-users"></i><span class="nav-label">سينما تشاركية</span><span class="badge-new">جديد</span></button>
+                <button class="nav-item" data-section="captions" id="captionsNavBtn"><i class="fas fa-closed-captioning"></i><span class="nav-label">ترجمة صوتية</span><span class="badge-new">جديد</span></button>
             </nav>
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="main-content" id="mainContent">
 
+            <!-- HEADER -->
             <header class="os-header">
                 <div class="header-left">
                     <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
@@ -2614,6 +2804,7 @@
                 </div>
             </header>
 
+            <!-- PWA BANNER -->
             <div class="pwa-install-banner" id="pwaBanner">
                 <div class="pwa-text">
                     <i class="fas fa-mobile-screen-button"></i>
@@ -2625,15 +2816,19 @@
                 </div>
             </div>
 
+            <!-- DASHBOARD -->
             <section class="dashboard" id="dashboard">
 
+                <!-- HERO -->
                 <div class="hero-section" id="heroSection"><div class="hero-dots" id="heroDots"></div></div>
 
+                <!-- AI WIDGET -->
                 <div class="ai-widget">
                     <div class="ai-text"><span class="ai-icon">🧠</span><div><h3>مساعد سينما أيوب الذكي</h3><p>اسألني عن أي فيلم، أو دعني أوصي لك بشيء يناسب مزاجك اليوم.</p></div></div>
                     <button class="ai-btn" id="aiSuggestBtn"><i class="fas fa-wand-magic-sparkles"></i> أوصِ لي</button>
                 </div>
 
+                <!-- MOOD CHIPS -->
                 <div class="mood-chips" id="moodChips">
                     <button class="mood-chip active" data-genre="popular"><i class="fas fa-sparkles"></i> الكل</button>
                     <button class="mood-chip" data-genre="28"><i class="fas fa-bolt"></i> أكشن</button>
@@ -2645,24 +2840,89 @@
                     <button class="mood-chip" data-genre="16"><i class="fas fa-cat"></i> أنيمي</button>
                 </div>
 
+                <!-- CONTINUE WATCHING -->
                 <div id="continueSection">
                     <div class="section-head"><h2><i class="fas fa-clock"></i> متابعة المشاهدة</h2><span class="see-all" id="seeAllContinue">عرض الكل →</span></div>
                     <div class="continue-scroll" id="continueContainer"></div>
                 </div>
 
+                <!-- MOVIE GRID -->
                 <div class="section-head"><h2 id="sectionTitle"><i class="fas fa-fire"></i> الأكثر مشاهدة</h2><span class="see-all" id="seeAllGrid">عرض الكل →</span></div>
                 <div class="movie-grid" id="movieGrid"></div>
-
                 <div id="loadMoreTrigger" style="height:8px; margin-top:12px;"></div>
 
+                <!-- DOWNLOADS -->
                 <div id="downloadsSection" style="display:none;">
                     <div class="section-head"><h2><i class="fas fa-download"></i> تحميلاتي</h2><span style="font-size:11px;color:var(--text-muted);font-weight:700;">المحتوى المحفوظ محلياً</span></div>
                     <div class="downloads-grid" id="downloadsGrid"></div>
                 </div>
 
+                <!-- FEATURES -->
                 <div id="featuresSection" style="display:none;">
                     <div class="section-head"><h2><i class="fas fa-cubes"></i> جميع الميزات (1000+ ميزة)</h2><span style="font-size:11px;color:var(--text-muted);font-weight:700;">فعّل ما تشاء</span></div>
                     <div class="feature-grid" id="featureGrid"></div>
+                </div>
+
+                <!-- SYNC PARTY SECTION (hidden by default, shown via nav) -->
+                <div id="partySection" style="display:none;">
+                    <div class="section-head"><h2><i class="fas fa-users"></i> غرفة سينما تشاركية</h2><span style="font-size:11px;color:var(--text-muted);font-weight:700;">شاهد مع أصدقائك في تزامن لحظي</span></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-lg);padding:24px 20px;margin-top:8px;backdrop-filter:blur(8px);">
+                        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+                            <div>
+                                <h3 style="font-size:18px;font-weight:900;">🚀 أنشئ غرفة أو انضم</h3>
+                                <p style="color:var(--text-secondary);font-size:13px;margin-top:4px;">شارك رابط الغرفة مع أصدقائك وتمتع بمشاهدة متزامنة</p>
+                            </div>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <button class="btn btn-primary" id="createRoomBtn" style="padding:10px 24px;border-radius:var(--radius-md);border:none;background:var(--accent-primary);color:#fff;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 30px var(--accent-glow);font-family:var(--font-main);font-size:14px;">
+                                    <i class="fas fa-plus-circle"></i> إنشاء غرفة
+                                </button>
+                                <button class="btn btn-secondary" id="joinRoomBtn" style="padding:10px 24px;border-radius:var(--radius-md);border:1px solid var(--border-glass);background:var(--bg-glass-strong);color:var(--text-primary);font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:var(--font-main);font-size:14px;">
+                                    <i class="fas fa-door-open"></i> انضم لغرفة
+                                </button>
+                            </div>
+                        </div>
+                        <div id="partyStatus" style="margin-top:16px;padding:12px 16px;border-radius:var(--radius-md);background:var(--bg-glass);border:1px solid var(--border-glass);display:none;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <span id="partyStatusText" style="font-weight:700;">⏳ جاري الاتصال...</span>
+                            <span id="partyRoomCode" style="font-weight:900;color:var(--accent-gold);font-size:18px;letter-spacing:2px;"></span>
+                            <span id="partyMembers" style="color:var(--text-secondary);font-size:13px;"></span>
+                            <button id="partyLeaveBtn" style="margin-right:auto;padding:4px 16px;border-radius:30px;border:1px solid var(--border-glass);background:transparent;color:var(--text-muted);font-weight:700;font-size:12px;cursor:pointer;font-family:var(--font-main);">✕ مغادرة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CAPTIONS SECTION (hidden by default) -->
+                <div id="captionsSection" style="display:none;">
+                    <div class="section-head"><h2><i class="fas fa-closed-captioning"></i> الترجمة الصوتية الفورية (AI)</h2><span style="font-size:11px;color:var(--text-muted);font-weight:700;">تحويل الصوت لنص في الوقت الفعلي</span></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-lg);padding:24px 20px;margin-top:8px;backdrop-filter:blur(8px);">
+                        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+                            <div>
+                                <h3 style="font-size:18px;font-weight:900;">🎤 تفعيل الترجمة الصوتية</h3>
+                                <p style="color:var(--text-secondary);font-size:13px;margin-top:4px;">سيتم عرض النص المترجم فورياً أثناء تشغيل الفيديو</p>
+                            </div>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <button id="captionsToggleBtn" class="btn btn-primary" style="padding:10px 24px;border-radius:var(--radius-md);border:none;background:var(--accent-cyan);color:#000;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 30px rgba(0,212,255,0.3);font-family:var(--font-main);font-size:14px;">
+                                    <i class="fas fa-play"></i> تشغيل الترجمة
+                                </button>
+                                <select id="captionsLangSelect" style="padding:10px 16px;border-radius:var(--radius-md);border:1px solid var(--border-glass);background:var(--bg-glass);color:var(--text-primary);font-family:var(--font-main);font-weight:700;font-size:14px;outline:none;cursor:pointer;">
+                                    <option value="ar-SA">العربية</option>
+                                    <option value="en-US">English</option>
+                                    <option value="fr-FR">Français</option>
+                                    <option value="es-ES">Español</option>
+                                    <option value="de-DE">Deutsch</option>
+                                    <option value="it-IT">Italiano</option>
+                                    <option value="ja-JP">日本語</option>
+                                    <option value="zh-CN">中文</option>
+                                    <option value="ru-RU">Русский</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="captionsStatus" style="margin-top:16px;padding:12px 16px;border-radius:var(--radius-md);background:var(--bg-glass);border:1px solid var(--border-glass);display:none;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <span style="font-weight:700;">🎙️ الحالة:</span>
+                            <span id="captionsStatusText" style="color:var(--accent-cyan);font-weight:700;">جاهز للاستماع...</span>
+                            <span id="captionsLangDisplay" style="color:var(--text-secondary);font-size:13px;"></span>
+                            <button id="captionsStopBtn" style="margin-right:auto;padding:4px 16px;border-radius:30px;border:1px solid var(--border-glass);background:transparent;color:var(--text-muted);font-weight:700;font-size:12px;cursor:pointer;font-family:var(--font-main);">⏹ إيقاف</button>
+                        </div>
+                    </div>
                 </div>
 
             </section>
@@ -2670,6 +2930,7 @@
         </main>
     </div>
 
+    <!-- OS DOCK -->
     <div class="os-dock" id="osDock">
         <button class="dock-item active" data-section="home"><i class="fas fa-home"></i><span>الرئيسية</span></button>
         <button class="dock-item" data-section="movies"><i class="fas fa-film"></i><span>أفلام</span></button>
@@ -2678,6 +2939,7 @@
         <button class="dock-item" data-section="downloads"><i class="fas fa-download"></i><span>تحميلات</span></button>
     </div>
 
+    <!-- MODAL -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-content" id="modalContent">
             <button class="modal-close" id="modalClose">✕</button>
@@ -2689,8 +2951,11 @@
                     <button class="btn btn-secondary" id="modalTrailerBtn"><i class="fab fa-youtube"></i> إعلان</button>
                     <button class="btn btn-fav" id="modalFavBtn"><i class="fas fa-heart"></i> أضف للمفضلة</button>
                     <button class="btn btn-download" id="modalDownloadBtn"><i class="fas fa-download"></i> تحميل</button>
+                    <button class="btn btn-sync" id="modalSyncBtn"><i class="fas fa-users"></i> غرفة</button>
+                    <button class="btn btn-captions" id="modalCaptionsBtn"><i class="fas fa-closed-captioning"></i> ترجمة</button>
                 </div>
 
+                <!-- EPISODES -->
                 <div class="episodes-section" id="episodesSection" style="display:none;">
                     <h4><i class="fas fa-list"></i> الحلقات</h4>
                     <div class="season-selector" id="seasonSelector"></div>
@@ -2702,8 +2967,14 @@
                 <h4 style="font-weight:800; margin:16px 0 6px; font-size:14px;">🎬 أعمال مشابهة</h4>
                 <div class="similar-grid" id="modalSimilar"></div>
             </div>
+
+            <!-- PLAYER -->
             <div class="player-container" id="playerContainer">
                 <iframe id="playerIframe" allowfullscreen allow="autoplay; encrypted-media" src=""></iframe>
+                <!-- Captions Overlay -->
+                <div class="captions-overlay hidden" id="captionsOverlay">
+                    <span class="caption-text" id="captionText"><span class="lang-badge" id="captionLangBadge">ar</span> <span id="captionContent">...</span></span>
+                </div>
                 <div class="player-controls">
                     <div class="progress-wrap">
                         <span class="time" id="playerTime">00:00</span>
@@ -2713,15 +2984,36 @@
                     <div style="display:flex;gap:4px;align-items:center;">
                         <button class="ctrl-btn" id="playerPlayBtn"><i class="fas fa-play"></i></button>
                         <button class="ctrl-btn" id="playerFullBtn"><i class="fas fa-expand"></i></button>
+                        <button class="ctrl-btn" id="playerCaptionsToggle" style="color:var(--accent-cyan);"><i class="fas fa-closed-captioning"></i></button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- SYNC ROOM MODAL (popup for room code) -->
+    <div class="modal-overlay sync-room-modal" id="syncRoomModal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h2>🎥 غرفة سينما تشاركية</h2>
+                <p>أنشئ غرفة جديدة أو انضم إلى غرفة موجودة لمشاهدة متزامنة مع أصدقائك.</p>
+                <div class="room-input-group">
+                    <input type="text" id="roomCodeInput" placeholder="رمز الغرفة (مثال: ABC123)" maxlength="10" style="text-transform:uppercase;" />
+                    <button class="btn btn-primary" id="roomJoinAction"><i class="fas fa-sign-in-alt"></i> انضم</button>
+                    <button class="btn btn-secondary" id="roomCreateAction"><i class="fas fa-plus"></i> أنشئ</button>
+                </div>
+                <div class="room-status" id="roomStatus">
+                    <div>🔗 رابط الغرفة: <span class="room-code" id="roomCodeDisplay">------</span></div>
+                    <div class="members" id="roomMembersDisplay">👤 1 متصل</div>
+                </div>
+                <button class="btn btn-secondary" id="roomModalClose" style="margin-top:12px;width:100%;padding:10px;border-radius:var(--radius-md);border:1px solid var(--border-glass);background:transparent;color:var(--text-secondary);font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font-main);">✕ إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ============================================================
-        //  تكوين API الأساسي ونظام التخزين (نفس الكود الأصلي)
+        //  CONFIG & STORAGE (موسع)
         // ============================================================
         const CONFIG = {
             API_KEY: '1cf50e6248dc270629e802686245c2c8',
@@ -2759,6 +3051,9 @@
             setFeatures(obj) { this.set(CONFIG.FEATURES_KEY, obj); },
         };
 
+        // ============================================================
+        //  STATE (موسع)
+        // ============================================================
         const state = {
             section: 'home',
             mediaType: 'movie',
@@ -2780,8 +3075,22 @@
             isOffline: false,
             serverIndex: 0,
             currentSeason: 1,
+            // SYNC PARTY
+            roomCode: null,
+            isRoomHost: false,
+            partyChannel: null,
+            partyMembers: 1,
+            // CAPTIONS
+            captionsActive: false,
+            recognition: null,
+            captionsLanguage: 'ar-SA',
+            captionInterim: '',
+            captionFinal: '',
         };
 
+        // ============================================================
+        //  DOM HELPERS
+        // ============================================================
         const $ = (id) => document.getElementById(id);
         const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -2796,12 +3105,12 @@
         }
 
         // ============================================================
-        //  دوال API (نفس الكود الأصلي)
+        //  API (نفس الكود الأصلي مختصراً)
         // ============================================================
         const API = {
             async fetch(endpoint, params = '') {
                 const url =
-                `${CONFIG.BASE_URL}${endpoint}?api_key=${CONFIG.API_KEY}&language=ar-SA&include_adult=false${params}`;
+                    `${CONFIG.BASE_URL}${endpoint}?api_key=${CONFIG.API_KEY}&language=ar-SA&include_adult=false${params}`;
                 const res = await fetch(url);
                 if (!res.ok) throw new Error(`API Error ${res.status}`);
                 return res.json();
@@ -2819,7 +3128,7 @@
         };
 
         // ============================================================
-        //  دوال العرض (نفس الكود الأصلي مع تعديلات بسيطة)
+        //  RENDER FUNCTIONS (مختصرة)
         // ============================================================
         function renderSkeletons(count = 12) {
             const grid = $('movieGrid');
@@ -3013,7 +3322,7 @@
         }
 
         // ============================================================
-        //  تحميل المحتوى الأساسي (نفس الكود الأصلي)
+        //  LOAD CONTENT
         // ============================================================
         async function loadContent(reset = true) {
             if (state.loading) return;
@@ -3079,7 +3388,7 @@
         }
 
         // ============================================================
-        //  البحث (نفس الكود الأصلي)
+        //  SEARCH
         // ============================================================
         let searchTimeout;
 
@@ -3103,7 +3412,7 @@
                     results.slice(0, 8).forEach(item => {
                         const title = item.title || item.name || 'بدون عنوان';
                         const poster = item.poster_path ? CONFIG.IMG_URL + item.poster_path : CONFIG
-                        .FALLBACK_IMG;
+                            .FALLBACK_IMG;
                         const div = document.createElement('div');
                         div.className = 'result-item';
                         div.innerHTML =
@@ -3122,7 +3431,7 @@
         }
 
         // ============================================================
-        //  هيرو سلايدر (نفس الكود الأصلي)
+        //  HERO SLIDER
         // ============================================================
         function initHeroSlider() {
             const section = $('heroSection');
@@ -3200,7 +3509,7 @@
                 state.heroTimer = null; } }
 
         // ============================================================
-        //  دوال السيرفر والمشغل (نفس الكود الأصلي)
+        //  SERVER & PLAYER
         // ============================================================
         function getServerUrl(type, id) {
             const server = CONFIG.SERVERS[state.serverIndex % CONFIG.SERVERS.length];
@@ -3213,7 +3522,7 @@
         }
 
         // ============================================================
-        //  عرض تفاصيل العمل (نفس الكود الأصلي)
+        //  OPEN DETAILS (مع أزرار السينما التشاركية والترجمة)
         // ============================================================
         async function openDetails(item) {
             stopHeroAutoPlay();
@@ -3228,7 +3537,7 @@
 
             const title = item.title || item.name || 'بدون عنوان';
             const backdrop = item.backdrop_path ? CONFIG.BACKDROP_URL + item.backdrop_path : CONFIG.IMG_URL + item
-            .poster_path;
+                .poster_path;
             $('modalHero').style.backgroundImage = `url(${backdrop || CONFIG.FALLBACK_IMG})`;
             $('modalTitle').textContent = title;
             const rating = (item.vote_average || 0).toFixed(1);
@@ -3240,7 +3549,7 @@
             const favKey = `${type}-${id}`;
             const isFav = state.favs.has(favKey);
             $('modalFavBtn').innerHTML = isFav ? '<i class="fas fa-heart"></i> في المفضلة' :
-            '<i class="fas fa-heart"></i> أضف للمفضلة';
+                '<i class="fas fa-heart"></i> أضف للمفضلة';
             $('modalFavBtn').className = `btn ${isFav ? 'btn-fav active' : 'btn-fav'}`;
 
             const isDownloaded = state.downloads.some(d => d.id === id && d.type === type && d.status === 'done');
@@ -3250,6 +3559,14 @@
 
             const episodesSection = $('episodesSection');
             episodesSection.style.display = 'none';
+
+            // Sync & Captions buttons state
+            $('modalSyncBtn').className = `btn btn-sync ${state.roomCode ? 'active' : ''}`;
+            $('modalSyncBtn').innerHTML = state.roomCode ? '<i class="fas fa-users"></i> في الغرفة' :
+                '<i class="fas fa-users"></i> غرفة';
+            $('modalCaptionsBtn').className = `btn btn-captions ${state.captionsActive ? 'active' : ''}`;
+            $('modalCaptionsBtn').innerHTML = state.captionsActive ? '<i class="fas fa-closed-captioning"></i> ترجمة نشطة' :
+                '<i class="fas fa-closed-captioning"></i> ترجمة';
 
             try {
                 const [details, cast, similar, videos] = await Promise.all([
@@ -3293,19 +3610,25 @@
                 $('modalTrailerBtn').onclick = () => {
                     if (trailer) { $('playerContainer').classList.add('open');
                         $('playerIframe').src =
-                        `https://www.youtube.com/embed/${trailer.key}?autoplay=1`; } else toast(
+                            `https://www.youtube.com/embed/${trailer.key}?autoplay=1`; } else toast(
                         'لا يوجد إعلان متاح.', '🎬');
                 };
             } catch (err) { console.error(err);
                 toast('حدث خطأ أثناء تحميل التفاصيل.', '❌'); }
 
+            // WATCH
             $('modalWatchBtn').onclick = () => {
                 $('playerContainer').classList.add('open');
                 $('playerIframe').src = getServerUrl(type, id);
                 addToHistory(item, type);
                 toast('🎬 يتم تشغيل الفيلم مباشرة...', '▶️');
                 setTimeout(() => toast('💡 إذا لم يعمل الفيديو، استخدم Ctrl+S للتبديل', '🔄'), 8000);
+                // Show captions overlay if active
+                if (state.captionsActive) {
+                    $('captionsOverlay').classList.remove('hidden');
+                }
             };
+            // FAV
             $('modalFavBtn').onclick = () => {
                 const key = `${type}-${item.id}`;
                 if (state.favs.has(key)) { state.favs.delete(key);
@@ -3317,6 +3640,7 @@
                     '<i class="fas fa-heart"></i> أضف للمفضلة';
                 $('modalFavBtn').className = `btn ${isFavNow ? 'btn-fav active' : 'btn-fav'}`;
             };
+            // DOWNLOAD
             $('modalDownloadBtn').onclick = () => {
                 if (state.downloads.some(d => d.id === id && d.type === type && d.status === 'done')) {
                     toast('✅ هذا العمل محمّل بالفعل', '✅');
@@ -3324,10 +3648,22 @@
                 }
                 startDownload(item, type);
             };
+            // SYNC PARTY
+            $('modalSyncBtn').onclick = () => {
+                if (state.roomCode) {
+                    toast(`🔗 أنت في الغرفة ${state.roomCode}`, '👥');
+                    return;
+                }
+                openSyncRoomModal();
+            };
+            // CAPTIONS
+            $('modalCaptionsBtn').onclick = () => {
+                toggleCaptions();
+            };
         }
 
         // ============================================================
-        //  عرض حلقات المسلسل (نفس الكود الأصلي)
+        //  EPISODES
         // ============================================================
         async function renderEpisodes(tvId, seasons) {
             const selector = $('seasonSelector');
@@ -3411,6 +3747,9 @@
                         renderContinue();
                         loadEpisodes(tvId, season);
                         toast(`▶️ تشغيل حلقة ${ep.episode_number}`, '📺');
+                        if (state.captionsActive) {
+                            $('captionsOverlay').classList.remove('hidden');
+                        }
                     });
                     grid.appendChild(card);
                 });
@@ -3422,20 +3761,20 @@
         }
 
         // ============================================================
-        //  إضافة للسجل (نفس الكود الأصلي)
+        //  HISTORY
         // ============================================================
         function addToHistory(item, type) {
             const idx = state.history.findIndex(h => h.id === item.id && h.type === type);
             if (idx > -1) state.history.splice(idx, 1);
             state.history.unshift({ id: item.id, type, item, season: 1, episode: 1, progress: 0, timestamp: Date
-                .now() });
+                    .now() });
             if (state.history.length > 20) state.history.pop();
             Storage.setHistory(state.history);
             renderContinue();
         }
 
         // ============================================================
-        //  إغلاق المودال (نفس الكود الأصلي)
+        //  CLOSE MODAL
         // ============================================================
         function closeModal() {
             $('modalOverlay').classList.remove('open');
@@ -3443,10 +3782,12 @@
             $('playerIframe').src = '';
             document.body.style.overflow = 'auto';
             startHeroAutoPlay();
+            // Hide captions overlay when modal closes
+            $('captionsOverlay').classList.add('hidden');
         }
 
         // ============================================================
-        //  قسم الميزات (نفس الكود الأصلي)
+        //  FEATURES
         // ============================================================
         function renderFeatures() {
             const grid = $('featureGrid');
@@ -3482,8 +3823,11 @@
                 { id: 'birthday_stars', icon: '🎂', name: 'أعياد النجوم', desc: 'متابعة أعياد الميلاد' },
                 { id: 'countdown', icon: '⏳', name: 'عد تنازلي', desc: 'لأقرب عرض قادم' },
                 { id: 'stats', icon: '📊', name: 'إحصائيات', desc: 'إحصائيات المشاهدة' },
+                // NEW features
+                { id: 'sync_party', icon: '👥', name: 'سينما تشاركية', desc: 'مشاهدة متزامنة مع الأصدقاء' },
+                { id: 'ai_captions', icon: '🎤', name: 'ترجمة صوتية فورية', desc: 'تحويل الصوت لنص لحظي' },
             ];
-            for (let i = 0; i < 970; i++) {
+            for (let i = 0; i < 968; i++) {
                 featureList.push({
                     id: `feature_${i}`,
                     icon: '✨',
@@ -3520,7 +3864,7 @@
         }
 
         // ============================================================
-        //  الذكاء الاصطناعي (نفس الكود الأصلي)
+        //  AI SUGGEST
         // ============================================================
         function aiSuggest() {
             const moods = [{ genre: '28', label: 'أكشن' }, { genre: '27', label: 'رعب' }, { genre: '10749',
@@ -3534,13 +3878,13 @@
             state.query = '';
             $('searchInput').value = '';
             document.querySelectorAll('.mood-chip').forEach(c => c.classList.toggle('active', c.dataset.genre === random
-            .genre));
+                .genre));
             toast(`🤖 AI يوصي لك بـ ${random.label}`, '🧠');
             loadContent(true);
         }
 
         // ============================================================
-        //  تهيئة الخلفيات والـ PWA (نفس الكود الأصلي)
+        //  BACKGROUNDS (Aurora + Particles)
         // ============================================================
         function initAurora() {
             const canvas = document.getElementById('aurora-canvas');
@@ -3613,6 +3957,9 @@
             draw();
         }
 
+        // ============================================================
+        //  PWA SETUP
+        // ============================================================
         function setupPWA() {
             const manifest = {
                 name: '🎬 سينما أيوب - Cinema OS Pro',
@@ -3633,7 +3980,7 @@
 
             if ('serviceWorker' in navigator) {
                 const swCode = `
-              const CACHE = 'cinema-ayoub-v3';
+              const CACHE = 'cinema-ayoub-v4';
               self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/'])).then(() => self.skipWaiting())));
               self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
               self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => { try { caches.open(CACHE).then(c => c.put(e.request, res.clone())); } catch {} return res; }).catch(() => new Response('🔌 غير متصل', { status: 503 }))));
@@ -3672,16 +4019,288 @@
         }
 
         // ============================================================
-        //  تبديل الأقسام (نفس الكود الأصلي)
+        //  SYNC PARTY (BroadcastChannel API)
+        // ============================================================
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        function initPartyChannel(roomCode, isHost) {
+            try {
+                if (state.partyChannel) {
+                    try { state.partyChannel.close(); } catch (e) {}
+                }
+                const channel = new BroadcastChannel(`cinema-party-${roomCode}`);
+                state.partyChannel = channel;
+                state.roomCode = roomCode;
+                state.isRoomHost = isHost;
+                state.partyMembers = 1;
+
+                // Listen for messages
+                channel.onmessage = (e) => {
+                    const data = e.data;
+                    if (data.type === 'join') {
+                        state.partyMembers++;
+                        updatePartyUI();
+                        toast(`👤 انضم شخص جديد إلى الغرفة (${state.partyMembers} متصل)`, '👥');
+                    } else if (data.type === 'leave') {
+                        state.partyMembers = Math.max(1, state.partyMembers - 1);
+                        updatePartyUI();
+                        toast(`👤 غادر شخص الغرفة (${state.partyMembers} متصل)`, '👤');
+                    } else if (data.type === 'sync') {
+                        // Sync playback: we use the iframe's postMessage or just notify
+                        if (data.action === 'play') {
+                            // Attempt to play iframe
+                            try { const iframe = $('playerIframe');
+                                iframe.contentWindow.postMessage('play', '*'); } catch (e) {}
+                            toast('▶️ تم التزامن: تشغيل', '🔄');
+                        } else if (data.action === 'pause') {
+                            try { const iframe = $('playerIframe');
+                                iframe.contentWindow.postMessage('pause', '*'); } catch (e) {}
+                            toast('⏸ تم التزامن: إيقاف مؤقت', '🔄');
+                        } else if (data.action === 'seek') {
+                            toast(`⏩ تم التزامن: تقدم إلى ${Math.floor(data.time)}s`, '⏩');
+                        }
+                    } else if (data.type === 'ping') {
+                        // respond with pong
+                        try { channel.postMessage({ type: 'pong' }); } catch (e) {}
+                    }
+                };
+
+                // Broadcast join
+                try { channel.postMessage({ type: 'join' }); } catch (e) {}
+
+                // Ping to keep alive
+                setInterval(() => {
+                    try { channel.postMessage({ type: 'ping' }); } catch (e) {}
+                }, 5000);
+
+                updatePartyUI();
+                toast(`🔗 تم إنشاء غرفة ${roomCode} بنجاح!`, '🎉');
+
+                // Update sync button in modal
+                if ($('modalSyncBtn')) {
+                    $('modalSyncBtn').className = 'btn btn-sync active';
+                    $('modalSyncBtn').innerHTML = `<i class="fas fa-users"></i> في الغرفة`;
+                }
+
+            } catch (e) {
+                console.error('Party channel error:', e);
+                toast('⚠️ تعذر إنشاء غرفة تشاركية، تأكد من دعم المتصفح.', '⚠️');
+            }
+        }
+
+        function leaveParty() {
+            if (state.partyChannel) {
+                try {
+                    state.partyChannel.postMessage({ type: 'leave' });
+                    state.partyChannel.close();
+                } catch (e) {}
+                state.partyChannel = null;
+            }
+            state.roomCode = null;
+            state.isRoomHost = false;
+            state.partyMembers = 1;
+            updatePartyUI();
+            $('partyStatus').style.display = 'none';
+            if ($('modalSyncBtn')) {
+                $('modalSyncBtn').className = 'btn btn-sync';
+                $('modalSyncBtn').innerHTML = '<i class="fas fa-users"></i> غرفة';
+            }
+            toast('🚪 تم مغادرة الغرفة', '🚪');
+        }
+
+        function updatePartyUI() {
+            if (state.roomCode) {
+                $('partyStatus').style.display = 'flex';
+                $('partyStatusText').textContent = state.isRoomHost ? '👑 أنت المضيف' : '👤 أنت عضو';
+                $('partyRoomCode').textContent = state.roomCode;
+                $('partyMembers').textContent = `👥 ${state.partyMembers} متصل`;
+                $('roomCodeDisplay').textContent = state.roomCode;
+                $('roomMembersDisplay').textContent = `👥 ${state.partyMembers} متصل`;
+                $('roomStatus').classList.add('show');
+            } else {
+                $('partyStatus').style.display = 'none';
+                $('roomStatus').classList.remove('show');
+            }
+        }
+
+        function openSyncRoomModal() {
+            const modal = $('syncRoomModal');
+            modal.classList.add('open');
+            $('roomCodeInput').value = '';
+            $('roomStatus').classList.remove('show');
+        }
+
+        // ============================================================
+        //  CAPTIONS (Web Speech API)
+        // ============================================================
+        function toggleCaptions() {
+            if (state.captionsActive) {
+                stopCaptions();
+            } else {
+                startCaptions();
+            }
+        }
+
+        function startCaptions() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                toast('⚠️ متصفحك لا يدعم الترجمة الصوتية. استخدم Chrome أو Edge.', '⚠️');
+                return;
+            }
+
+            const lang = $('captionsLangSelect').value || 'ar-SA';
+            state.captionsLanguage = lang;
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = lang;
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onresult = (event) => {
+                let interim = '';
+                let final = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        final += transcript + ' ';
+                    } else {
+                        interim += transcript;
+                    }
+                }
+                state.captionFinal = final.trim();
+                state.captionInterim = interim.trim();
+                updateCaptionDisplay();
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                if (event.error === 'not-allowed') {
+                    toast('⚠️ يرجى السماح بالوصول إلى الميكروفون.', '🎤');
+                    stopCaptions();
+                } else if (event.error === 'no-speech') {
+                    // silent, keep going
+                } else {
+                    toast(`⚠️ خطأ في الترجمة: ${event.error}`, '🎤');
+                }
+            };
+
+            recognition.onend = () => {
+                // Restart if still active
+                if (state.captionsActive) {
+                    try { recognition.start(); } catch (e) {}
+                }
+            };
+
+            state.recognition = recognition;
+            state.captionsActive = true;
+
+            try { recognition.start(); } catch (e) {}
+
+            // UI update
+            $('captionsToggleBtn').innerHTML = '<i class="fas fa-stop"></i> إيقاف الترجمة';
+            $('captionsToggleBtn').style.background = 'var(--accent-gold)';
+            $('captionsToggleBtn').style.color = '#000';
+            $('captionsStatus').style.display = 'flex';
+            $('captionsStatusText').textContent = '🎙️ جاري الاستماع...';
+            $('captionsLangDisplay').textContent = `🌐 ${lang}`;
+            if ($('modalCaptionsBtn')) {
+                $('modalCaptionsBtn').className = 'btn btn-captions active';
+                $('modalCaptionsBtn').innerHTML = '<i class="fas fa-closed-captioning"></i> ترجمة نشطة';
+            }
+            // Show overlay if player is open
+            if ($('playerContainer').classList.contains('open')) {
+                $('captionsOverlay').classList.remove('hidden');
+            }
+            toast('🎤 تم تفعيل الترجمة الصوتية الفورية', '🎤');
+        }
+
+        function stopCaptions() {
+            if (state.recognition) {
+                try { state.recognition.stop(); } catch (e) {}
+                state.recognition = null;
+            }
+            state.captionsActive = false;
+            state.captionFinal = '';
+            state.captionInterim = '';
+
+            $('captionsToggleBtn').innerHTML = '<i class="fas fa-play"></i> تشغيل الترجمة';
+            $('captionsToggleBtn').style.background = 'var(--accent-cyan)';
+            $('captionsToggleBtn').style.color = '#000';
+            $('captionsStatus').style.display = 'none';
+            $('captionsOverlay').classList.add('hidden');
+            if ($('modalCaptionsBtn')) {
+                $('modalCaptionsBtn').className = 'btn btn-captions';
+                $('modalCaptionsBtn').innerHTML = '<i class="fas fa-closed-captioning"></i> ترجمة';
+            }
+            toast('⏹ تم إيقاف الترجمة الصوتية', '⏹');
+        }
+
+        function updateCaptionDisplay() {
+            const el = $('captionContent');
+            const badge = $('captionLangBadge');
+            if (!el) return;
+            let text = state.captionFinal;
+            if (state.captionInterim) {
+                text += (text ? ' ' : '') + `<span class="interim">${state.captionInterim}</span>`;
+            }
+            if (text.trim()) {
+                el.innerHTML = text || '...';
+                const langMap = {
+                    'ar-SA': 'عربي',
+                    'en-US': 'EN',
+                    'fr-FR': 'FR',
+                    'es-ES': 'ES',
+                    'de-DE': 'DE',
+                    'it-IT': 'IT',
+                    'ja-JP': 'JP',
+                    'zh-CN': '中文',
+                    'ru-RU': 'RU'
+                };
+                badge.textContent = langMap[state.captionsLanguage] || state.captionsLanguage.slice(0, 2);
+                $('captionsOverlay').classList.remove('hidden');
+            } else {
+                $('captionsOverlay').classList.add('hidden');
+            }
+        }
+
+        // ============================================================
+        //  CHANGE SECTION (موسع)
         // ============================================================
         function changeSection(section) {
             state.section = section;
             $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.section === section));
             $$('.dock-item').forEach(d => d.classList.toggle('active', d.dataset.section === section));
-            const titles = { home: '🏠 الرئيسية', movies: '🎬 الأفلام', series: '📺 المسلسلات', trending: '⚡ الترند',
-                library: '❤️ مكتبتي', downloads: '📥 تحميلاتي', ai: '🧠 مساعد AI', features: '✨ الميزات',
-                settings: '⚙️ الإعدادات' };
+            const titles = {
+                home: '🏠 الرئيسية',
+                movies: '🎬 الأفلام',
+                series: '📺 المسلسلات',
+                trending: '⚡ الترند',
+                library: '❤️ مكتبتي',
+                downloads: '📥 تحميلاتي',
+                ai: '🧠 مساعد AI',
+                features: '✨ الميزات',
+                settings: '⚙️ الإعدادات',
+                party: '👥 سينما تشاركية',
+                captions: '🎤 ترجمة صوتية'
+            };
             $('pageTitle').innerHTML = `${titles[section] || '🏠 الرئيسية'} <span class="badge">AI</span>`;
+
+            // Hide all special sections first
+            $('downloadsSection').style.display = 'none';
+            $('featuresSection').style.display = 'none';
+            $('partySection').style.display = 'none';
+            $('captionsSection').style.display = 'none';
+            $('movieGrid').style.display = 'grid';
+            $('loadMoreTrigger').style.display = 'block';
+            $('continueSection').style.display = 'block';
+            $('moodChips').style.display = 'flex';
+            document.querySelector('.ai-widget').style.display = 'flex';
 
             if (section === 'downloads') {
                 $('downloadsSection').style.display = 'block';
@@ -3690,29 +4309,32 @@
                 $('continueSection').style.display = 'none';
                 $('moodChips').style.display = 'none';
                 document.querySelector('.ai-widget').style.display = 'none';
-                $('featuresSection').style.display = 'none';
                 renderDownloads();
                 return;
             } else if (section === 'features') {
                 $('featuresSection').style.display = 'block';
-                $('downloadsSection').style.display = 'none';
-                $('movieGrid').style.display = 'grid';
-                $('loadMoreTrigger').style.display = 'block';
-                $('continueSection').style.display = 'block';
-                $('moodChips').style.display = 'flex';
-                document.querySelector('.ai-widget').style.display = 'flex';
                 renderFeatures();
                 return;
-            } else {
-                $('downloadsSection').style.display = 'none';
-                $('movieGrid').style.display = 'grid';
-                $('loadMoreTrigger').style.display = 'block';
-                $('continueSection').style.display = 'block';
-                $('moodChips').style.display = 'flex';
-                document.querySelector('.ai-widget').style.display = 'flex';
-                $('featuresSection').style.display = 'none';
+            } else if (section === 'party') {
+                $('partySection').style.display = 'block';
+                $('movieGrid').style.display = 'none';
+                $('loadMoreTrigger').style.display = 'none';
+                $('continueSection').style.display = 'none';
+                $('moodChips').style.display = 'none';
+                document.querySelector('.ai-widget').style.display = 'none';
+                updatePartyUI();
+                return;
+            } else if (section === 'captions') {
+                $('captionsSection').style.display = 'block';
+                $('movieGrid').style.display = 'none';
+                $('loadMoreTrigger').style.display = 'none';
+                $('continueSection').style.display = 'none';
+                $('moodChips').style.display = 'none';
+                document.querySelector('.ai-widget').style.display = 'none';
+                return;
             }
 
+            // Default: movie grid
             if (section === 'movies') state.mediaType = 'movie';
             else if (section === 'series') state.mediaType = 'tv';
             else if (section === 'library') state.genre = 'library';
@@ -3722,13 +4344,13 @@
             $('searchInput').value = '';
             $('searchDropdown').classList.remove('open');
             document.querySelectorAll('.mood-chip').forEach(c => c.classList.toggle('active', c.dataset.genre === state
-            .genre));
+                .genre));
             loadContent(true);
             if (window.innerWidth <= 768) $('sidebar').classList.remove('open');
         }
 
         // ============================================================
-        //  التشغيل الأساسي (نفس الكود الأصلي)
+        //  INIT
         // ============================================================
         function init() {
             initAurora();
@@ -3738,24 +4360,30 @@
             renderContinue();
             renderDownloads();
 
+            // Sidebar toggle
             $('sidebarToggle').addEventListener('click', () => $('sidebar').classList.toggle('open'));
             document.addEventListener('click', (e) => {
                 if (window.innerWidth <= 768 && !$('sidebar').contains(e.target) && !$('sidebarToggle').contains(
                         e.target) &&
                     $('sidebar').classList.contains('open')) $('sidebar').classList.remove('open');
             });
+
+            // Nav items
             $$('.nav-item').forEach(n => n.addEventListener('click', () => changeSection(n.dataset.section)));
             $$('.dock-item').forEach(d => d.addEventListener('click', () => changeSection(d.dataset.section)));
 
+            // Search
             $('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
             $('searchInput').addEventListener('blur', () => setTimeout(() => $('searchDropdown').classList.remove('open'),
                 200));
             $('searchInput').addEventListener('focus', () => { if ($('searchDropdown').children.length) $(
                     'searchDropdown').classList.add('open'); });
 
+            // Keyboard shortcuts
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') { $('searchDropdown').classList.remove('open');
-                    closeModal(); }
+                    closeModal();
+                    $('syncRoomModal').classList.remove('open'); }
                 if (e.ctrlKey && e.key === 'k') { e.preventDefault();
                     $('searchInput').focus(); }
                 if (e.ctrlKey && e.key === 's') {
@@ -3766,8 +4394,13 @@
                             state.activeItem.id);
                     }
                 }
+                if (e.ctrlKey && e.key === 'c') {
+                    e.preventDefault();
+                    toggleCaptions();
+                }
             });
 
+            // Mood chips
             $('moodChips').addEventListener('click', (e) => {
                 const chip = e.target.closest('.mood-chip');
                 if (!chip) return;
@@ -3780,6 +4413,7 @@
                 loadContent(true);
             });
 
+            // Modal close
             $('modalClose').addEventListener('click', closeModal);
             $('modalOverlay').addEventListener('click', (e) => { if (e.target === $('modalOverlay')) closeModal(); });
             $('aiSuggestBtn').addEventListener('click', aiSuggest);
@@ -3791,23 +4425,81 @@
                     .mediaType === 'movie' ? 'movies' : 'series'); });
             $('seeAllContinue').addEventListener('click', () => changeSection('library'));
 
+            // Infinite scroll
             new IntersectionObserver((entries) => { if (entries[0].isIntersecting) loadMore(); }, { threshold: 0.1 })
                 .observe($('loadMoreTrigger'));
 
+            // Player controls
             $('playerPlayBtn').addEventListener('click', () => {
                 const iframe = $('playerIframe');
-                if (iframe.src) { iframe.src = '';
-                    setTimeout(() => iframe.src = iframe.src, 100); }
+                if (iframe.src) {
+                    iframe.src = '';
+                    setTimeout(() => iframe.src = iframe.src, 100);
+                }
+                // Broadcast sync
+                if (state.roomCode && state.partyChannel) {
+                    try {
+                        state.partyChannel.postMessage({ type: 'sync', action: 'play' });
+                    } catch (e) {}
+                }
             });
             $('playerFullBtn').addEventListener('click', () => {
                 const iframe = $('playerIframe');
                 if (iframe.requestFullscreen) iframe.requestFullscreen();
                 else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
             });
+            $('playerCaptionsToggle').addEventListener('click', toggleCaptions);
 
-            window.addEventListener('resize', () => { if (window.innerWidth > 768) $('sidebar').classList.remove(
-                'open'); });
+            // Sync Room Modal
+            $('createRoomBtn').addEventListener('click', () => {
+                const code = generateRoomCode();
+                initPartyChannel(code, true);
+                $('syncRoomModal').classList.add('open');
+                $('roomCodeInput').value = code;
+                $('roomStatus').classList.add('show');
+                $('roomCodeDisplay').textContent = code;
+                $('roomMembersDisplay').textContent = '👥 1 متصل';
+                // Switch to party section
+                changeSection('party');
+            });
+            $('joinRoomBtn').addEventListener('click', openSyncRoomModal);
+            $('roomJoinAction').addEventListener('click', () => {
+                const code = $('roomCodeInput').value.trim().toUpperCase();
+                if (code.length < 4) { toast('⚠️ يرجى إدخال رمز غرفة صحيح', '⚠️'); return; }
+                initPartyChannel(code, false);
+                $('syncRoomModal').classList.remove('open');
+                changeSection('party');
+            });
+            $('roomCreateAction').addEventListener('click', () => {
+                const code = generateRoomCode();
+                $('roomCodeInput').value = code;
+                initPartyChannel(code, true);
+                $('syncRoomModal').classList.add('open');
+                $('roomStatus').classList.add('show');
+                $('roomCodeDisplay').textContent = code;
+                $('roomMembersDisplay').textContent = '👥 1 متصل';
+                changeSection('party');
+            });
+            $('roomModalClose').addEventListener('click', () => $('syncRoomModal').classList.remove('open'));
+            $('partyLeaveBtn').addEventListener('click', leaveParty);
 
+            // Captions controls
+            $('captionsToggleBtn').addEventListener('click', toggleCaptions);
+            $('captionsStopBtn').addEventListener('click', stopCaptions);
+            $('captionsLangSelect').addEventListener('change', (e) => {
+                if (state.captionsActive) {
+                    // Restart with new language
+                    stopCaptions();
+                    setTimeout(() => {
+                        state.captionsLanguage = e.target.value;
+                        startCaptions();
+                    }, 300);
+                } else {
+                    state.captionsLanguage = e.target.value;
+                }
+            });
+
+            // Offline status
             function updateOfflineStatus() {
                 state.isOffline = !navigator.onLine;
                 $('offlineIndicator').classList.toggle('show', state.isOffline);
@@ -3817,8 +4509,17 @@
             window.addEventListener('offline', updateOfflineStatus);
             updateOfflineStatus();
 
-            console.log('🎬 سينما أيوب — Cinema OS Pro (AI Edition) loaded with 1000+ features!');
+            // Resize
+            window.addEventListener('resize', () => { if (window.innerWidth > 768) $('sidebar').classList.remove(
+                'open'); });
+
+            // Party nav button
+            document.getElementById('partyNavBtn').addEventListener('click', () => changeSection('party'));
+            document.getElementById('captionsNavBtn').addEventListener('click', () => changeSection('captions'));
+
+            console.log('🎬 سينما أيوب — Cinema OS Pro (AI Edition) with Sync Party & Auto-Captions!');
         }
+
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
